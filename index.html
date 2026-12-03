@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RGW | Tráfego Pago + IA</title>
+<meta name="description" content="Tráfego pago + IA para negócios locais. Anúncios, site e atendimento. Fale com a RGW no WhatsApp.">
+<meta name="theme-color" content="#040B1D">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RGW | Tráfego Pago + IA">
+<meta property="og:description" content="Tráfego pago + IA para negócios locais. Anúncios, site e atendimento.">
+<meta property="og:image" content="https://rgwgestao-art.github.io/links/assets/og.jpg">
+<meta property="og:url" content="https://rgwgestao-art.github.io/links/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="RGW">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da RGW">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --abyss:#040B1D; --navy:#0B1F46; --azul:#124B9A; --royal:#1E6FD9;
+    --ciano:#00B7E8; --brilho:#5FDBFF; --gelo:#E8EFF7; --cinza:#9FB0C8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--gelo);
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(30,111,217,.45), transparent 60%),
+      radial-gradient(80% 50% at 100% 110%, rgba(0,183,232,.18), transparent 60%),
+      linear-gradient(180deg,var(--navy),var(--abyss) 55%);
+    background-attachment:fixed;
+    display:flex;justify-content:center;
+    padding:max(40px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom));
+  }
+  main{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  /* entrada suave, em cascata */
+  .in{opacity:0;transform:translateY(14px);animation:entra .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+  @keyframes entra{to{opacity:1;transform:none}}
+
+  .avatar{width:104px;height:104px;border-radius:50%;padding:4px;
+    background:linear-gradient(135deg,var(--ciano),var(--royal));box-shadow:0 10px 40px rgba(0,183,232,.25)}
+  .avatar-inner{width:100%;height:100%;border-radius:50%;background:#fff;overflow:hidden;position:relative}
+  .avatar img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
+  .avatar img.ok{opacity:1}
+  /* skeleton enquanto a logo carrega */
+  .sk{position:absolute;inset:0;background:linear-gradient(100deg,#e6edf6 40%,#f7fafd 50%,#e6edf6 60%);background-size:200% 100%;animation:brilho 1.2s linear infinite}
+  .avatar img.ok + .sk{display:none}
+  @keyframes brilho{to{background-position:-200% 0}}
+
+  h1{margin-top:18px;font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--brilho)}
+  .handle{margin-top:4px;font-size:.92rem;color:var(--cinza)}
+  .tag{margin-top:12px;font-size:.98rem;line-height:1.45;color:var(--gelo);max-width:34ch}
+
+  .links{list-style:none;width:100%;margin-top:28px;display:flex;flex-direction:column;gap:12px}
+  .btn{
+    position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;
+    padding:14px 18px;border-radius:16px;text-decoration:none;color:var(--gelo);
+    background:rgba(255,255,255,.06);border:1px solid rgba(159,176,200,.22);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    text-align:left;
+  }
+  .btn:hover{background:rgba(255,255,255,.1);border-color:rgba(95,219,255,.5);transform:translateY(-2px)}
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible{outline:3px solid var(--brilho);outline-offset:3px}
+  .btn svg{flex:0 0 24px;width:24px;height:24px}
+  .btn .txt{display:flex;flex-direction:column;flex:1}
+  .btn strong{font-size:1rem;font-weight:700}
+  .btn small{font-size:.82rem;color:var(--cinza);margin-top:2px}
+  .btn .seta{flex:0 0 18px;width:18px;height:18px;opacity:.6;transition:transform .18s ease}
+  .btn:hover .seta{transform:translateX(3px)}
+
+  .btn.principal{
+    background:linear-gradient(135deg,var(--azul),var(--royal));border:1px solid rgba(95,219,255,.55);color:#fff;
+    box-shadow:0 12px 32px rgba(0,183,232,.28);
+  }
+  .btn.principal small{color:#fff}
+  .btn.principal:hover{background:linear-gradient(135deg,#1658b3,#1a64c7)}
+
+  /* feedback ao clicar */
+  .btn.abrindo .seta{display:none}
+  .btn .spin{display:none;flex:0 0 18px;width:18px;height:18px;border-radius:50%;
+    border:2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}
+  .btn.abrindo .spin{display:block}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  .sociais{display:flex;gap:14px;margin-top:28px}
+  .sociais a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    color:var(--gelo);background:rgba(255,255,255,.06);border:1px solid rgba(159,176,200,.22);
+    transition:background .18s ease,transform .18s ease}
+  .sociais a:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .sociais a:active{transform:scale(.92)}
+  .sociais a:focus-visible{outline:3px solid var(--brilho);outline-offset:3px}
+  .sociais svg{width:20px;height:20px}
+
+  footer{margin-top:32px;font-size:.78rem;color:var(--cinza);line-height:1.5}
+
+  @media (prefers-reduced-motion:reduce){
+    .in{animation:none;opacity:1;transform:none}
+    .sk,.btn .spin{animation:none}
+    .btn,.btn .seta,.sociais a{transition:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar in" style="--i:0">
+    <div class="avatar-inner">
+      <img src="assets/rgw-avatar.webp" width="96" height="96" alt="Logo da RGW" decoding="async" fetchpriority="high"
+           onload="this.classList.add('ok')" onerror="this.classList.add('ok')">
+      <div class="sk" aria-hidden="true"></div>
+      <noscript><style>.avatar img{opacity:1}.sk{display:none}</style></noscript>
+    </div>
+  </div>
+
+  <h1 class="in" style="--i:1">RGW <em aria-hidden="true">|</em> Tráfego Pago + IA</h1>
+  <p class="handle in" style="--i:2">@rgwgestao · Rafael Gonçalves</p>
+  <p class="tag in" style="--i:3">Mais clientes para negócios locais com anúncios, site e atendimento com IA.</p>
+
+  <ul class="links">
+    <li class="in" style="--i:4">
+      <a class="btn principal" data-link="whatsapp"
+         href="https://wa.me/5518996921183?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20Instagram%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio."
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span class="txt"><strong>Conversa gratuita no WhatsApp</strong><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(abre em nova aba)</span><small>Fale direto com o Rafael</small></span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="spin" aria-hidden="true"></span>
+      </a>
+    </li>
+    <li class="in" style="--i:5">
+      <a class="btn" data-link="site"
+         href="https://rgwgestaodemarketingdigital.lovable.app/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=links"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="txt"><strong>Site da RGW</strong><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(abre em nova aba)</span><small>Serviços e como trabalhamos</small></span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="spin" aria-hidden="true"></span>
+      </a>
+    </li>
+    <li class="in" style="--i:6">
+      <a class="btn" data-link="portfolio" href="https://rgwgestao-art.github.io/pt/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+        <span class="txt"><strong>Projetos com IA</strong><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(abre em nova aba)</span><small>Portfólio: agentes, automação e apps</small></span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="spin" aria-hidden="true"></span>
+      </a>
+    </li>
+  </ul>
+
+  <nav class="sociais in" style="--i:7" aria-label="Redes sociais">
+    <a href="https://www.instagram.com/rgwgestao" target="_blank" rel="noopener" aria-label="Instagram @rgwgestao (abre em nova aba)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/rafael-goncalves-rgw" target="_blank" rel="noopener" aria-label="LinkedIn de Rafael Gonçalves (abre em nova aba)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/RgwGestao/" target="_blank" rel="noopener" aria-label="Facebook da RGW (abre em nova aba)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14 2c-3.3 0-4 2.4-4 4v2.5H7.5v3.8H10V22h4v-9.7h3l.4-3.8Z"/></svg>
+    </a>
+  </nav>
+
+  <footer class="in" style="--i:8">RGW Gestão de Marketing Digital · desde 2021<br>Esta página não usa cookies nem rastreadores.<br>A hospedagem (GitHub Pages) registra o IP de quem acessa.</footer>
+</main>
+<script>
+  // feedback visível ao tocar num link (o destino abre em nova aba)
+  document.querySelectorAll('.btn').forEach(function (a) {
+    a.addEventListener('click', function () {
+      a.classList.add('abrindo');
+      setTimeout(function () { a.classList.remove('abrindo'); }, 2500);
+    });
+  });
+  // se a logo já veio do cache, tira o skeleton
+  var img = document.querySelector('.avatar img');
+  if (img.complete) img.classList.add('ok');
+</script>
+</body>
+</html>
